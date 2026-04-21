@@ -1,11 +1,18 @@
 package com.finanzasana.modules.usuarios.infrastructure.rest
 
 import com.finanzasana.common.infrastructure.security.JwtConfig
+<<<<<<< HEAD
 import com.finanzasana.modules.usuarios.application.usecase.LoginUseCase
 import com.finanzasana.modules.usuarios.application.usecase.RegistrarUsuarioUseCase
 import com.finanzasana.modules.usuarios.application.usecase.VerPerfilUseCase
 import com.finanzasana.modules.usuarios.application.usecase.VerUsuariosAdminUseCase
 import com.finanzasana.modules.usuarios.application.usecase.EliminarUsuarioUseCase
+=======
+import com.finanzasana.modules.usuarios.application.usecase.EliminarUsuarioUseCase
+import com.finanzasana.modules.usuarios.application.usecase.LoginUseCase
+import com.finanzasana.modules.usuarios.application.usecase.RegistrarUsuarioUseCase
+import com.finanzasana.modules.usuarios.application.usecase.VerPerfilUseCase
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 import com.finanzasana.modules.usuarios.infrastructure.rest.dto.*
 import io.ktor.http.*
 import io.ktor.server.auth.*
@@ -20,6 +27,7 @@ fun Route.usuarioRouting() {
     val loginUseCase by inject<LoginUseCase>()
     val registrarUsuarioUseCase by inject<RegistrarUsuarioUseCase>()
     val verPerfilUseCase by inject<VerPerfilUseCase>()
+<<<<<<< HEAD
     val verUsuariosAdminUseCase by inject<VerUsuariosAdminUseCase>()
     val eliminarUsuarioUseCase by inject<EliminarUsuarioUseCase>()
 
@@ -29,6 +37,12 @@ fun Route.usuarioRouting() {
     route("/auth") {
 
         // LOGIN
+=======
+
+
+    route("/auth") {
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
         post("/login") {
             val request = call.receive<LoginRequest>()
 
@@ -53,9 +67,13 @@ fun Route.usuarioRouting() {
         }
     }
 
+<<<<<<< HEAD
     // ============================
     // REGISTRO PÚBLICO
     // ============================
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     route("/usuarios") {
 
         post("/registro") {
@@ -80,6 +98,7 @@ fun Route.usuarioRouting() {
         }
     }
 
+<<<<<<< HEAD
     // ============================
     // RUTAS PROTEGIDAS
     // ============================
@@ -87,6 +106,13 @@ fun Route.usuarioRouting() {
         route("/usuarios") {
 
             // PERFIL DEL USUARIO LOGUEADO
+=======
+
+    authenticate("auth-jwt") {
+        route("/usuarios") {
+
+            // PERFIL DEL USUARIO AUTENTICADO
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
             get("/perfil") {
                 val principal = call.principal<JWTPrincipal>()!!
                 val id = principal.payload.getClaim("id").asInt()
@@ -102,6 +128,7 @@ fun Route.usuarioRouting() {
 
                 call.respond(HttpStatusCode.OK, usuario.toResponse())
             }
+<<<<<<< HEAD
             // LISTA DE USUARIOS (solo admin)
             get("/lista") {
                 val principal = call.principal<JWTPrincipal>()!!
@@ -152,6 +179,46 @@ fun Route.usuarioRouting() {
                     call.respond(HttpStatusCode.OK, mapOf("mensaje" to "Usuario eliminado correctamente"))
                 } else {
                     call.respond(HttpStatusCode.NotFound, mapOf("error" to "Usuario no encontrado o no se pudo eliminar"))
+=======
+
+            // ELIMINAR USUARIO (SOLO ADMIN)
+            delete("/{id}") {
+
+                val eliminarUsuarioUseCase by inject<EliminarUsuarioUseCase>()
+
+                val id = call.parameters["id"]?.toIntOrNull()
+                if (id == null) {
+                    call.respond(
+                        HttpStatusCode.BadRequest,
+                        mapOf("error" to "ID inválido")
+                    )
+                    return@delete
+                }
+
+                val principal = call.principal<JWTPrincipal>()!!
+                val rol = principal.payload.getClaim("idRol").asInt()
+
+                if (rol != 1) {
+                    call.respond(
+                        HttpStatusCode.Forbidden,
+                        mapOf("error" to "Solo un administrador puede eliminar usuarios")
+                    )
+                    return@delete
+                }
+
+                val eliminado = eliminarUsuarioUseCase(id)
+
+                if (eliminado) {
+                    call.respond(
+                        HttpStatusCode.OK,
+                        mapOf("mensaje" to "Usuario eliminado correctamente")
+                    )
+                } else {
+                    call.respond(
+                        HttpStatusCode.NotFound,
+                        mapOf("error" to "Usuario no encontrado")
+                    )
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
                 }
             }
         }

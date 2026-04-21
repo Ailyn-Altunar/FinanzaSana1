@@ -16,4 +16,9 @@ interface UsuarioRepository {
     suspend fun eliminar(id: Int): Boolean
 
     suspend fun listar(): List<Usuario>
+<<<<<<< HEAD
+=======
+
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 }

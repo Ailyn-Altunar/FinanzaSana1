@@ -8,9 +8,13 @@ import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransacti
 
 class PostgresDeudaRepository : DeudaRepository {
 
+<<<<<<< HEAD
     // ---------------------------
     //   MAPPER
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     private fun toDomain(row: ResultRow): Deuda = Deuda(
         id = row[DeudaTable.id],
         concepto = row[DeudaTable.concepto],
@@ -19,6 +23,7 @@ class PostgresDeudaRepository : DeudaRepository {
         tasaInteres = row[DeudaTable.tasaInteres],
         fechaVencimiento = row[DeudaTable.fechaVencimiento],
         idCategoria = row[DeudaTable.idCategoria],
+<<<<<<< HEAD
         idUsuario = row[DeudaTable.idUsuario],
         fotoBase64 = row[DeudaTable.foto],
         latitud = row[DeudaTable.latitud],
@@ -28,6 +33,12 @@ class PostgresDeudaRepository : DeudaRepository {
     // ---------------------------
     //   REGISTRAR DEUDA
     // ---------------------------
+=======
+        idUsuario = row[DeudaTable.idUsuario]
+    )
+
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun registrar(deuda: Deuda): Deuda = newSuspendedTransaction {
 
         val nuevoId = DeudaTable.insert {
@@ -38,9 +49,12 @@ class PostgresDeudaRepository : DeudaRepository {
             it[fechaVencimiento] = deuda.fechaVencimiento
             it[idCategoria] = deuda.idCategoria
             it[idUsuario] = deuda.idUsuario
+<<<<<<< HEAD
             it[foto] = deuda.fotoBase64
             it[latitud] = deuda.latitud
             it[longitud] = deuda.longitud
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
         }[DeudaTable.id]
 
         DeudaTable
@@ -49,9 +63,13 @@ class PostgresDeudaRepository : DeudaRepository {
             .single()
     }
 
+<<<<<<< HEAD
     // ---------------------------
     //   LISTAR DEUDAS POR USUARIO
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun listarPorUsuario(idUsuario: Int): List<Deuda> = newSuspendedTransaction {
         DeudaTable
             .select { DeudaTable.idUsuario eq idUsuario }
@@ -59,9 +77,13 @@ class PostgresDeudaRepository : DeudaRepository {
             .map { toDomain(it) }
     }
 
+<<<<<<< HEAD
     // ---------------------------
     //   VER DETALLE DE UNA DEUDA
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun obtenerPorId(idDeuda: Int, idUsuario: Int): Deuda? = newSuspendedTransaction {
         DeudaTable
             .select {
@@ -72,9 +94,13 @@ class PostgresDeudaRepository : DeudaRepository {
             .singleOrNull()
     }
 
+<<<<<<< HEAD
     // ---------------------------
     //   ACTUALIZAR SALDO
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun actualizarSaldo(idDeuda: Int, nuevoSaldo: Double) = newSuspendedTransaction {
         DeudaTable.update({ DeudaTable.id eq idDeuda }) {
             it[saldoActual] = nuevoSaldo
@@ -82,15 +108,20 @@ class PostgresDeudaRepository : DeudaRepository {
         Unit
     }
 
+<<<<<<< HEAD
     // ---------------------------
     //   LIQUIDAR DEUDA
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun liquidar(idDeuda: Int) = newSuspendedTransaction {
         DeudaTable.update({ DeudaTable.id eq idDeuda }) {
             it[saldoActual] = 0.0
         }
         Unit
     }
+<<<<<<< HEAD
     // ---------------------------
     //   ACTUALIZAR DEUDA
     // ---------------------------
@@ -124,4 +155,6 @@ class PostgresDeudaRepository : DeudaRepository {
         }
         rowsDeleted > 0
     }
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 }

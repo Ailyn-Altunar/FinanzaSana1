@@ -5,7 +5,10 @@ import com.finanzasana.modules.admin.domain.model.ActividadAdmin
 import com.finanzasana.modules.admin.domain.model.UserAdmin
 import com.finanzasana.modules.admin.domain.repository.AdminRepository
 import com.finanzasana.modules.deudas.infrastructure.persistence.DeudaTable
+<<<<<<< HEAD
 import com.finanzasana.modules.deudas.infrastructure.persistence.AbonoTable
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 import com.finanzasana.modules.usuarios.infrastructure.persistence.UsuarioTable
 import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransaction
@@ -41,6 +44,7 @@ class PostgresAdminRepository : AdminRepository {
 
 
     override suspend fun obtenerActividadReciente(): List<ActividadAdmin> = newSuspendedTransaction {
+<<<<<<< HEAD
         (AbonoTable innerJoin UsuarioTable)
             .selectAll()
             .orderBy(AbonoTable.fecha, SortOrder.DESC)
@@ -53,6 +57,21 @@ class PostgresAdminRepository : AdminRepository {
                     fecha = row[AbonoTable.fecha]
                 )
             }
+=======
+
+        listOf(
+            ActividadAdmin(
+                usuario = "Alexis",
+                accion = "registró una nueva deuda",
+                fecha = LocalDateTime.now().minusMinutes(2)
+            ),
+            ActividadAdmin(
+                usuario = "Ailyn",
+                accion = "liquidó una deuda",
+                fecha = LocalDateTime.now().minusMinutes(10)
+            )
+        )
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     }
 
 

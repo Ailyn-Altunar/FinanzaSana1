@@ -14,9 +14,12 @@ import com.finanzasana.modules.usuarios.infrastructure.rest.usuarioRouting
 import io.ktor.server.application.*
 import io.ktor.server.routing.*
 import io.ktor.server.plugins.contentnegotiation.*
+<<<<<<< HEAD
 import io.ktor.server.plugins.cors.routing.*
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpHeaders
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 import io.ktor.serialization.kotlinx.json.*
 import org.koin.ktor.plugin.Koin
 import org.koin.logger.slf4jLogger
@@ -32,8 +35,11 @@ fun Application.module() {
 
     DatabaseFactory.init()
 
+<<<<<<< HEAD
     // 2. Inyección de dependencias (Koin)
     // Debe ir antes de Seguridad y Routing por si necesitas inyectar algo ahí
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     install(Koin) {
         slf4jLogger()
         modules(
@@ -47,11 +53,15 @@ fun Application.module() {
         )
     }
 
+<<<<<<< HEAD
     // 3. Serialización JSON (Necesaria para que Auth pueda leer/escribir respuestas)
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     install(ContentNegotiation) {
         json()
     }
 
+<<<<<<< HEAD
     install(CORS) {
         anyHost()
         allowHeader(HttpHeaders.ContentType)
@@ -61,6 +71,8 @@ fun Application.module() {
         allowMethod(HttpMethod.Patch)
         allowMethod(HttpMethod.Delete)
     }
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 
 
     configureSecurity()

@@ -17,8 +17,11 @@ fun Route.deudaRouting() {
     val listarDeudasUsuarioUseCase by inject<ListarDeudasUsuarioUseCase>()
     val verDetalleDeudaUseCase by inject<VerDetalleDeudaUseCase>()
     val listarAbonosPorDeudaUseCase by inject<ListarAbonosPorDeudaUseCase>()
+<<<<<<< HEAD
     val actualizarDeudaUseCase by inject<ActualizarDeudaUseCase>()
     val eliminarDeudaUseCase by inject<EliminarDeudaUseCase>()
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     val categoriaRepository by inject<CategoriaRepository>()
 
     authenticate("auth-jwt") {
@@ -76,6 +79,7 @@ fun Route.deudaRouting() {
 
                 call.respond(HttpStatusCode.OK, deuda.toResponse(categoriaNombre, abonos))
             }
+<<<<<<< HEAD
 
             put("/{idDeuda}") {
                 val principal = call.principal<JWTPrincipal>()!!
@@ -117,6 +121,8 @@ fun Route.deudaRouting() {
                     call.respond(HttpStatusCode.NotFound, mapOf("error" to "Deuda no encontrada o no pertenece al usuario"))
                 }
             }
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
         }
     }
 }

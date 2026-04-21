@@ -11,6 +11,7 @@ import org.koin.dsl.module
 
 val DeudaModule = module {
 
+<<<<<<< HEAD
     // ============================
     // Casos de uso - Deudas
     // ============================
@@ -35,5 +36,19 @@ val DeudaModule = module {
     // ============================
     // Repositorio de Categorías
     // ============================
+=======
+    factory { RegistrarDeudaUseCase(get()) }
+    factory { ListarDeudasUsuarioUseCase(get()) }
+    factory { VerDetalleDeudaUseCase(get()) }
+
+
+    factory { RegistrarAbonoUseCase(get(), get()) }
+    factory { ListarAbonosPorDeudaUseCase(get(), get()) }
+
+    single<DeudaRepository> { PostgresDeudaRepository() }
+    single<AbonoRepository> { PostgresAbonoRepository() }
+
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     single<CategoriaRepository> { PostgresCategoriaRepository() }
 }

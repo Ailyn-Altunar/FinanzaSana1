@@ -8,17 +8,25 @@ import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransacti
 
 class PostgresCategoriaRepository : CategoriaRepository {
 
+<<<<<<< HEAD
     // ---------------------------
     //   MAPPER
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     private fun toDomain(row: ResultRow): Categoria = Categoria(
         id = row[CategoriaTable.id].value,
         nombre = row[CategoriaTable.nombre]
     )
 
+<<<<<<< HEAD
     // ---------------------------
     //   LISTAR TODAS LAS CATEGORÍAS
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun listar(): List<Categoria> = newSuspendedTransaction {
         CategoriaTable
             .selectAll()
@@ -26,9 +34,13 @@ class PostgresCategoriaRepository : CategoriaRepository {
             .map { toDomain(it) }
     }
 
+<<<<<<< HEAD
     // ---------------------------
     //   OBTENER NOMBRE POR ID
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun obtenerNombrePorId(id: Int): String = newSuspendedTransaction {
         CategoriaTable
             .select { CategoriaTable.id eq id }

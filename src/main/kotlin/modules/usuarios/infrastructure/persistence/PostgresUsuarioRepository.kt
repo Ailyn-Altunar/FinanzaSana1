@@ -3,8 +3,11 @@ package com.finanzasana.modules.usuarios.infrastructure.persistence
 import com.finanzasana.modules.usuarios.domain.model.Usuario
 import com.finanzasana.modules.usuarios.domain.repository.UsuarioRepository
 import com.finanzasana.modules.catalogoRol.infrastructure.persistence.RolTable
+<<<<<<< HEAD
 import com.finanzasana.modules.deudas.infrastructure.persistence.AbonoTable
 import com.finanzasana.modules.deudas.infrastructure.persistence.DeudaTable
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 import org.jetbrains.exposed.sql.*
 import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
 import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransaction
@@ -70,11 +73,14 @@ class PostgresUsuarioRepository : UsuarioRepository {
     }
 
     override suspend fun eliminar(id: Int): Boolean = newSuspendedTransaction {
+<<<<<<< HEAD
         // 1. Eliminar abonos relacionados con el usuario form the AbonoTable
         AbonoTable.deleteWhere { AbonoTable.idUsuario eq id }
         // 2. Eliminar deudas relacionadas con el usuario que también son fk en AbonoTable
         DeudaTable.deleteWhere { DeudaTable.idUsuario eq id }
         // 3. Finalmente eliminar al usuario
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
         UsuarioTable.deleteWhere { UsuarioTable.id eq id } > 0
     }
 

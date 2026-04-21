@@ -13,7 +13,11 @@ data class ActividadAdminResponse(
 
 fun ActividadAdmin.toResponse(): ActividadAdminResponse {
 
+<<<<<<< HEAD
     val formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
+=======
+    val formatter = DateTimeFormatter.ISO_DATE_TIME
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 
     return ActividadAdminResponse(
         usuario = usuario,

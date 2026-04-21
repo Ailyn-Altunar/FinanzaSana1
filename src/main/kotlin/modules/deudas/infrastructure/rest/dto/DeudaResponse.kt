@@ -14,9 +14,12 @@ data class DeudaResponse(
     val tasaInteres: Double? = null,
     val fechaVencimiento: String,
     val categoria: String,
+<<<<<<< HEAD
     val fotoBase64: String? = null,
     val latitud: Double? = null,
     val longitud: Double? = null,
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     val abonos: List<AbonoResponse> = emptyList()
 )
 
@@ -40,9 +43,12 @@ fun Deuda.toResponse(
         tasaInteres = this.tasaInteres,
         fechaVencimiento = this.fechaVencimiento.format(formatter),
         categoria = categoriaNombre,
+<<<<<<< HEAD
         fotoBase64 = this.fotoBase64,
         latitud = this.latitud,
         longitud = this.longitud,
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
         abonos = abonos
     )
 }

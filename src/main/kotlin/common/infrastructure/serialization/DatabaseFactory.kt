@@ -32,12 +32,20 @@ object DatabaseFactory {
         Database.connect(dataSource)
 
         transaction {
+<<<<<<< HEAD
             SchemaUtils.createMissingTablesAndColumns(
+=======
+            SchemaUtils.create(
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
                 UsuarioTable,
                 RolTable,
                 CategoriaTable,
                 DeudaTable,
                 AbonoTable
+<<<<<<< HEAD
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
             )
         }
     }

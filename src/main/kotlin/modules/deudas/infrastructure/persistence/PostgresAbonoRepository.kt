@@ -9,9 +9,13 @@ import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransacti
 
 class PostgresAbonoRepository : AbonoRepository {
 
+<<<<<<< HEAD
     // ---------------------------
     //   JOIN con Usuario (opcional)
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     private fun AbonosConUsuario() = AbonoTable.join(
         UsuarioTable,
         joinType = JoinType.INNER,
@@ -19,9 +23,13 @@ class PostgresAbonoRepository : AbonoRepository {
         otherColumn = UsuarioTable.id
     )
 
+<<<<<<< HEAD
     // ---------------------------
     //   MAPPER
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     private fun toDomain(row: ResultRow): Abono = Abono(
         id = row[AbonoTable.id],
         idDeuda = row[AbonoTable.idDeuda],
@@ -30,9 +38,13 @@ class PostgresAbonoRepository : AbonoRepository {
         fecha = row[AbonoTable.fecha]
     )
 
+<<<<<<< HEAD
     // ---------------------------
     //   REGISTRAR ABONO
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun registrar(abono: Abono): Abono = newSuspendedTransaction {
         val nuevoId = AbonoTable.insert {
             it[idDeuda] = abono.idDeuda
@@ -48,9 +60,13 @@ class PostgresAbonoRepository : AbonoRepository {
             ?: throw IllegalStateException("El abono se insertó con ID $nuevoId pero no se pudo recuperar")
     }
 
+<<<<<<< HEAD
     // ---------------------------
     //   LISTAR ABONOS POR DEUDA
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun listarPorDeuda(idDeuda: Int, idUsuario: Int): List<Abono> = newSuspendedTransaction {
         AbonosConUsuario()
             .select {

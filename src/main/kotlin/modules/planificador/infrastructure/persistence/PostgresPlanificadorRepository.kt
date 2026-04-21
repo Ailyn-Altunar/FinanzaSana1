@@ -10,9 +10,13 @@ import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransacti
 
 class PostgresPlanificadorRepository : PlanificadorRepository {
 
+<<<<<<< HEAD
     // ---------------------------
     //   MAPPER
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     private fun toDomain(row: ResultRow): Deuda = Deuda(
         id = row[DeudaTable.id],
         concepto = row[DeudaTable.concepto],
@@ -24,9 +28,13 @@ class PostgresPlanificadorRepository : PlanificadorRepository {
         idUsuario = row[DeudaTable.idUsuario]
     )
 
+<<<<<<< HEAD
     // ---------------------------
     //   GENERAR PLAN
     // ---------------------------
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     override suspend fun generarPlan(idUsuario: Int, metodo: String): PlanificadorResultado =
         newSuspendedTransaction {
 

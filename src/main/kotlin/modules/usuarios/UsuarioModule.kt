@@ -13,6 +13,10 @@ val usuarioModule = module {
     factory { VerUsuariosAdminUseCase(get()) }
     factory { EliminarUsuarioUseCase(get()) }
 
+<<<<<<< HEAD
     // Repositorio
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
     single<UsuarioRepository> { PostgresUsuarioRepository() }
 }

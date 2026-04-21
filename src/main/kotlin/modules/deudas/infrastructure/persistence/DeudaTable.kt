@@ -13,9 +13,12 @@ object DeudaTable : Table("deudas") {
     val saldoActual = double("saldo_actual")
     val fechaVencimiento = date("fecha_vencimiento")
     val tasaInteres = double("tasa_interes").nullable()
+<<<<<<< HEAD
     val foto = text("foto").nullable()
     val latitud = double("latitud").nullable()
     val longitud = double("longitud").nullable()
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 
     val idCategoria = integer("id_categoria")
         .references(CategoriaTable.id)

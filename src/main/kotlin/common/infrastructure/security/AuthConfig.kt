@@ -8,9 +8,15 @@ fun Application.configureSecurity() {
 
     install(Authentication) {
 
+<<<<<<< HEAD
         jwt("auth-jwt") {   // Nombre del proveedor de autenticación
 
             verifier(JwtConfig.verifier)   // Usa el verificador definido en JwtConfig
+=======
+        jwt("auth-jwt") {
+
+            verifier(JwtConfig.verifier)
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 
             validate { credential ->
 

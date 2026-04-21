@@ -27,18 +27,26 @@ fun Route.planificadorRouting() {
 
             val resultado = generarPlanificadorUseCase(idUsuario, metodo)
 
+<<<<<<< HEAD
             // ============================
             //   CONVERTIR DEUDAS A DTO
             //   (MISMO ESTILO QUE deudaRouting)
             // ============================
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
             val deudasResponse = resultado.deudasOrdenadas.map { deuda ->
                 val categoriaNombre = categoriaRepository.obtenerNombrePorId(deuda.idCategoria)
                 deuda.toResponse(categoriaNombre, emptyList())
             }
 
+<<<<<<< HEAD
             // ============================
             //   ARMAR RESPUESTA FINAL
             // ============================
+=======
+
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
             val response = PlanificadorResponse(
                 metodo = resultado.metodo,
                 totalDeuda = resultado.totalDeuda,

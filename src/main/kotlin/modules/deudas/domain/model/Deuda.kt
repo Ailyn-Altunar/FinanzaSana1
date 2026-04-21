@@ -10,10 +10,14 @@ data class Deuda(
     val fechaVencimiento: LocalDate,
     val tasaInteres: Double? = null,
     val idCategoria: Int,
+<<<<<<< HEAD
     val idUsuario: Int,
     val fotoBase64: String? = null,
     val latitud: Double? = null,
     val longitud: Double? = null
+=======
+    val idUsuario: Int
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
 ) {
     init {
         require(concepto.isNotBlank()) { "El concepto no puede estar vacío" }

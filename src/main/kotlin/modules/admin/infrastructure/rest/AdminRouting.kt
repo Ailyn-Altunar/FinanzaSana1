@@ -20,7 +20,10 @@ fun Route.adminRouting() {
     authenticate("auth-jwt") {
         route("/admin") {
 
+<<<<<<< HEAD
             // MÉTRICAS
+=======
+>>>>>>> 050487175203542f50ebf1312c1ee24f6f37235a
             get("/metrics") {
                 val principal = call.principal<JWTPrincipal>()!!
                 val rol = principal.payload.getClaim("idRol").asInt()
